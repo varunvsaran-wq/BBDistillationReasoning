@@ -1,0 +1,23 @@
+# Condition C — Full Response (Reasoning + Answer)
+# Standard distillation: student sees the complete teacher output.
+
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+condition: c
+data: data/distilled/gsm8k_cot.jsonl
+output_dir: checkpoints/condition_c
+
+num_train_epochs: 3
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 2e-4
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+max_seq_length: 512
+val_split: 0.05
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+wandb_project: BBDistillationReasoning
+seed: 42

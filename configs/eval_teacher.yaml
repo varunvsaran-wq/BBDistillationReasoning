@@ -1,0 +1,6 @@
+teacher: true
+label: teacher
+output: results/teacher.json
+skip_gsm8k: false
+skip_bbh: false
+# api_key: set via ANTHROPIC_API_KEY env var or --api_key flag

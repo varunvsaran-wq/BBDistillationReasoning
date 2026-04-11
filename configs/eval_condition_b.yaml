@@ -1,0 +1,10 @@
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+adapter: checkpoints/condition_b/final
+label: condition_b
+output: results/condition_b.json
+teacher: false
+skip_gsm8k: false
+skip_bbh: false
+batch_size: 8
+max_new_tokens: 256
+use_4bit: false

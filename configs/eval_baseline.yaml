@@ -1,0 +1,13 @@
+# Baseline evaluation — untuned Qwen2.5-3B-Instruct, no adapter.
+# Run this once before any training to establish the reference scores.
+
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+adapter: null
+label: baseline
+output: results/baseline.json
+teacher: false
+skip_gsm8k: false
+skip_bbh: false
+batch_size: 8       # prompts per generate() call — reduce to 4 if OOM
+max_new_tokens: 256 # need enough room for multi-step reasoning before Answer:
+use_4bit: false     # fp16 — fits in 6GB VRAM and avoids bitsandbytes overhead
