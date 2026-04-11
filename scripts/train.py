@@ -26,9 +26,8 @@ from transformers import (
     AutoModelForCausalLM,
     AutoTokenizer,
     BitsAndBytesConfig,
-    TrainingArguments,
 )
-from trl import SFTTrainer
+from trl import SFTTrainer, SFTConfig
 
 # ── Defaults (overridable via CLI or YAML config) ──────────────────────────────
 
@@ -182,7 +181,7 @@ def main():
     # ── Training args ──
     # Use bf16 on Ampere+, fall back to fp16 otherwise
     use_bf16 = torch.cuda.is_bf16_supported()
-    training_args = TrainingArguments(
+    training_args = SFTConfig(
         output_dir=cfg["output_dir"],
         num_train_epochs=cfg["num_train_epochs"],
         per_device_train_batch_size=cfg["per_device_train_batch_size"],
@@ -203,6 +202,9 @@ def main():
         seed=cfg["seed"],
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
+        dataset_text_field="text",
+        max_seq_length=cfg["max_seq_length"],
+        packing=False,
     )
 
     # ── Trainer ──
@@ -212,9 +214,6 @@ def main():
         train_dataset=train_ds,
         eval_dataset=val_ds,
         processing_class=tokenizer,
-        dataset_text_field="text",
-        max_seq_length=cfg["max_seq_length"],
-        packing=False,
     )
 
     trainer.train()
