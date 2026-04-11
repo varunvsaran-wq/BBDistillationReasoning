@@ -203,7 +203,7 @@ def main():
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
         dataset_text_field="text",
-        max_seq_length=cfg["max_seq_length"],
+        max_length=cfg["max_seq_length"],
         packing=False,
     )
 
