@@ -1,0 +1,25 @@
+# Model checkpoints (large, regenerable)
+checkpoints/
+
+# Hugging Face model cache
+.cache/
+~/.cache/huggingface/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Secrets
+.env
+*.env
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
