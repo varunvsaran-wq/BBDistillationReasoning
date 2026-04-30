@@ -1,0 +1,10 @@
+model_id: Qwen/Qwen2.5-3B-Instruct
+adapter: null
+label: baseline_3b
+output: results/3b/baseline.json
+teacher: false
+skip_gsm8k: false
+skip_bbh: false
+batch_size: 4
+max_new_tokens: 256
+use_4bit: false

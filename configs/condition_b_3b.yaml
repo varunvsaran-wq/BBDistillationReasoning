@@ -1,0 +1,21 @@
+# Condition B — Reasoning Only (3B model)
+model_id: Qwen/Qwen2.5-3B-Instruct
+condition: b
+data: data/distilled/gsm8k_cot.jsonl
+output_dir: checkpoints/3b/condition_b
+
+num_train_epochs: 3
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 0.0002
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+max_seq_length: 512
+val_split: 0.05
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+wandb_project: BBDistillationReasoning
+seed: 42
