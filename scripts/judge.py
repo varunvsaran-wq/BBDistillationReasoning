@@ -60,6 +60,9 @@ def query_judge(client, question: str, ground_truth: str, output: str, retries: 
                 messages=[{"role": "user", "content": prompt}],
             )
             text = msg.content[0].text.strip()
+            start, end = text.find("{"), text.rfind("}") + 1
+            if start != -1 and end > start:
+                text = text[start:end]
             return json.loads(text)
         except anthropic.RateLimitError:
             wait = 2 ** attempt
